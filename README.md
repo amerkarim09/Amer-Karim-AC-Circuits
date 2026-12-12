@@ -6,8 +6,8 @@ turns. Every number on the page comes from `lib.js`, the file the tests run.
 
 Built by **Amer Karim**.
 
-- Live page: https://amerkarim114-hab.github.io/Amer-Karim-AC-Circuits-Calculator/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-AC-Circuits-Calculator
+- Live page: https://amerkarim09.github.io/Amer-Karim-AC-Circuits/
+- Source: https://github.com/amerkarim09/Amer-Karim-AC-Circuits
 
 ## The maths it uses
 
