@@ -21,9 +21,9 @@ jobs:
         run: node --check lib.js
       - name: Test suite
         run: npm test
-      - name: The page still loads that library and carries its calculators
+      - name: The page still loads that library
         run: |
           grep -q 'src="lib.js"' index.html
-          grep -q 'AC Circuits and Transformers Calculator' index.html
-          grep -q 'Amer Karim' index.html
+          grep -q 'دوائر التيار المتردد والمحولات' index.html
+          grep -qE 'Amer Karim|عامر كريم' index.html
           echo "page wiring ok"

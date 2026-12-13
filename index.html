@@ -1,97 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — AC Circuits and Transformers Calculator</title>
+<title>عامر كريم — دوائر التيار المتردد والمحولات | Amer Karim</title>
 <style>
-:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+:root{--bg:#f4f6fa;--card:#fff;--line:#d6dde8;--txt:#16202e;--dim:#5b6b80;--acc:#0f766e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 system-ui,Tahoma,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
 main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h2{font-size:16px;margin:0 0 4px}
-.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:116px}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-button:hover{filter:brightness(1.08)}
+input{border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px;direction:ltr;font-family:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
-.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.out td:first-child{color:var(--dim);width:42%}
-.err{color:#ff8a8a}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:46%}
+.out td:last-child{direction:ltr;text-align:right}
+.err{color:#b3261e}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <header>
-  <h1>AC Circuits and Transformers Calculator</h1>
-  <p>RMS and peak values, reactance, series RLC impedance and current, resonance, power factor and transformer turns. Built for the Egyptian Thanawiya alternating-current chapter by Amer Karim.</p>
+  <h1>دوائر التيار المتردد والمحولات</h1>
+  <p>القيم الفعالة والعظمى، والمفاعلة، ومعاوقة دائرة RLC على التوالي والتيار، والرنين، ومعامل القدرة، ولفات المحول. إعداد المهندس عامر كريم لفصل التيار المتردد في فيزياء الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. RMS and peak values</h2>
-    <p class="hint">For a sine wave, V<sub>rms</sub> = V<sub>peak</sub> / √2. The mains 220 V is an rms value, so its peak is about 311 V.</p>
+    <h2>١. القيم الفعالة والعظمى</h2>
+    <p class="hint">لموجة جيبية <span class="ltr">V_rms = V_peak / √2</span>. جهد الكهرباء 220 V قيمة فعالة، فقيمته العظمى نحو 311 V.</p>
     <div class="row">
-      <label>Peak value<input id="pk" type="number" value="311" step="any"></label>
-      <button id="btnRms">Peak to rms</button>
-      <label>RMS value<input id="rmsv" type="number" value="220" step="any"></label>
-      <button id="btnPeak">RMS to peak</button>
+      <label>القيمة العظمى <span class="ltr">(V)</span><input id="pk" type="number" value="311" step="any"></label>
+      <button id="btnRms">من العظمى إلى الفعالة</button>
+      <label>القيمة الفعالة <span class="ltr">(V)</span><input id="rmsv" type="number" value="220" step="any"></label>
+      <button id="btnPeak">من الفعالة إلى العظمى</button>
     </div>
     <div class="out" id="outRms"></div>
     <div class="out" id="outPeak"></div>
   </section>
 
   <section class="card">
-    <h2>2. Reactance and impedance</h2>
-    <p class="hint">X<sub>L</sub> = 2πfL, X<sub>C</sub> = 1 / (2πfC), Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²). Enter C in microfarads.</p>
+    <h2>٢. المفاعلة والمعاوقة</h2>
+    <p class="hint"><span class="ltr">X_L = 2πfL</span>، <span class="ltr">X_C = 1 / (2πfC)</span>، <span class="ltr">Z = √(R² + (X_L − X_C)²)</span>. أدخل السعة بالميكروفاراد.</p>
     <div class="row">
-      <label>Frequency f (Hz)<input id="f" type="number" value="50" step="any"></label>
-      <label>Inductance L (H)<input id="L" type="number" value="0.1" step="any"></label>
-      <label>Capacitance C (µF)<input id="C" type="number" value="100" step="any"></label>
-      <label>Resistance R (Ω)<input id="R" type="number" value="30" step="any"></label>
-      <label>Supply V<sub>rms</sub> (V)<input id="V" type="number" value="220" step="any"></label>
-      <button id="btnRlc">Series RLC</button>
+      <label>التردد <span class="ltr">f (Hz)</span><input id="f" type="number" value="50" step="any"></label>
+      <label>المحاثة <span class="ltr">L (H)</span><input id="L" type="number" value="0.1" step="any"></label>
+      <label>السعة <span class="ltr">C (µF)</span><input id="C" type="number" value="100" step="any"></label>
+      <label>المقاومة <span class="ltr">R (Ω)</span><input id="R" type="number" value="30" step="any"></label>
+      <label>الجهد الفعال <span class="ltr">(V)</span><input id="V" type="number" value="220" step="any"></label>
+      <button id="btnRlc">دائرة RLC على التوالي</button>
     </div>
     <div class="out" id="outRlc"></div>
   </section>
 
   <section class="card">
-    <h2>3. Resonance</h2>
-    <p class="hint">At resonance X<sub>L</sub> = X<sub>C</sub>, so Z is just R and the current is largest. f₀ = 1 / (2π√(LC)).</p>
+    <h2>٣. الرنين</h2>
+    <p class="hint">عند الرنين <span class="ltr">X_L = X_C</span>، فتصبح المعاوقة هي المقاومة وحدها ويكون التيار أكبر ما يمكن. <span class="ltr">f₀ = 1 / (2π√(LC))</span>.</p>
     <div class="row">
-      <label>Inductance L (H)<input id="rL" type="number" value="0.1" step="any"></label>
-      <label>Capacitance C (µF)<input id="rC" type="number" value="100" step="any"></label>
-      <button id="btnRes">Find resonance</button>
+      <label>المحاثة <span class="ltr">L (H)</span><input id="rL" type="number" value="0.1" step="any"></label>
+      <label>السعة <span class="ltr">C (µF)</span><input id="rC" type="number" value="100" step="any"></label>
+      <button id="btnRes">احسب الرنين</button>
     </div>
     <div class="out" id="outRes"></div>
   </section>
 
   <section class="card">
-    <h2>4. Transformer</h2>
-    <p class="hint">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub>, and for an ideal transformer V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub>.</p>
+    <h2>٤. المحول</h2>
+    <p class="hint"><span class="ltr">V_s/V_p = N_s/N_p</span>، وفي المحول المثالي <span class="ltr">V_p I_p = V_s I_s</span>.</p>
     <div class="row">
-      <label>Primary voltage (V)<input id="tVp" type="number" value="220" step="any"></label>
-      <label>Primary turns<input id="tNp" type="number" value="1100" step="any"></label>
-      <label>Secondary turns<input id="tNs" type="number" value="50" step="any"></label>
-      <label>Primary current (A)<input id="tIp" type="number" value="1" step="any"></label>
-      <button id="btnTrafo">Compute</button>
+      <label>جهد الابتدائي <span class="ltr">(V)</span><input id="tVp" type="number" value="220" step="any"></label>
+      <label>لفات الابتدائي<input id="tNp" type="number" value="1100" step="any"></label>
+      <label>لفات الثانوي<input id="tNs" type="number" value="50" step="any"></label>
+      <label>تيار الابتدائي <span class="ltr">(A)</span><input id="tIp" type="number" value="1" step="any"></label>
+      <button id="btnTrafo">احسب</button>
     </div>
     <div class="out" id="outTrafo"></div>
     <div class="row" style="margin-top:14px">
-      <label>Input power (W)<input id="tPin" type="number" value="500" step="any"></label>
-      <label>Output power (W)<input id="tPout" type="number" value="450" step="any"></label>
-      <button id="btnEff">Efficiency</button>
+      <label>القدرة الداخلة <span class="ltr">(W)</span><input id="tPin" type="number" value="500" step="any"></label>
+      <label>القدرة الخارجة <span class="ltr">(W)</span><input id="tPout" type="number" value="450" step="any"></label>
+      <button id="btnEff">الكفاءة</button>
     </div>
     <div class="out" id="outEff"></div>
   </section>
 </main>
-<footer>Amer Karim · AC and transformer tool · results rounded to 4 decimals.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · التيار المتردد والمحولات · النتائج مقربة إلى أربع مراتب عشرية.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -110,87 +111,93 @@ function table(el, pairs){
   el.innerHTML = h + '</table>';
 }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function stepAr(s){
+  if (s === 'step-up') return 'رافع للجهد';
+  if (s === 'step-down') return 'خافض للجهد';
+  if (s === 'isolating (same voltage)') return 'عازل، نفس الجهد';
+  return s;
+}
 
 $('btnRms').onclick = function(){
   var p = num('pk');
-  if (!isFinite(p)) { fail($('outRms'), 'Enter a peak value.'); return; }
+  if (!isFinite(p)) { fail($('outRms'), 'أدخل القيمة العظمى.'); return; }
   table($('outRms'), [
-    ['Peak', fmt(p, 3) + ' V'],
-    ['RMS', fmt(AcLib.rms(p), 3) + ' V'],
-    ['Peak to peak', fmt(2 * p, 3) + ' V']
+    ['القيمة العظمى', fmt(p, 3) + ' V'],
+    ['القيمة الفعالة', fmt(AcLib.rms(p), 3) + ' V'],
+    ['من القمة إلى القمة', fmt(2 * p, 3) + ' V']
   ]);
 };
 
 $('btnPeak').onclick = function(){
   var r = num('rmsv');
-  if (!isFinite(r)) { fail($('outPeak'), 'Enter an rms value.'); return; }
+  if (!isFinite(r)) { fail($('outPeak'), 'أدخل القيمة الفعالة.'); return; }
   table($('outPeak'), [
-    ['RMS', fmt(r, 3) + ' V'],
-    ['Peak', fmt(AcLib.peak(r), 3) + ' V'],
-    ['Peak to peak', fmt(2 * AcLib.peak(r), 3) + ' V']
+    ['القيمة الفعالة', fmt(r, 3) + ' V'],
+    ['القيمة العظمى', fmt(AcLib.peak(r), 3) + ' V'],
+    ['من القمة إلى القمة', fmt(2 * AcLib.peak(r), 3) + ' V']
   ]);
 };
 
 $('btnRlc').onclick = function(){
   var f = num('f'), Lh = num('L'), Cuf = num('C'), R = num('R'), V = num('V');
-  if (!isFinite(f) || !isFinite(Lh) || !isFinite(Cuf) || !isFinite(R) || !isFinite(V)) { fail($('outRlc'), 'Fill every box with a number.'); return; }
+  if (!isFinite(f) || !isFinite(Lh) || !isFinite(Cuf) || !isFinite(R) || !isFinite(V)) { fail($('outRlc'), 'املأ كل صندوق برقم.'); return; }
   var r = AcLib.seriesRLC({ f: f, R: R, L: Lh, C: Cuf * 1e-6, Vrms: V });
   if (!r.ok) { fail($('outRlc'), r.reason); return; }
   var rows = [
-    ['Inductive reactance X_L', fmt(r.XL) + ' Ω'],
-    ['Capacitive reactance X_C', fmt(r.XC) + ' Ω'],
-    ['Net reactance X_L − X_C', fmt(r.X) + ' Ω'],
-    ['Impedance Z', fmt(r.Z) + ' Ω'],
-    ['Current I', fmt(r.current) + ' A'],
-    ['Phase angle', fmt(r.phaseDeg, 2) + '° (' + (r.phaseDeg > 0 ? 'current lags voltage' : (r.phaseDeg < 0 ? 'current leads voltage' : 'in phase')) + ')'],
-    ['Power factor cos φ', fmt(r.powerFactor)],
-    ['Voltage across R', fmt(r.V_R) + ' V'],
-    ['Voltage across L', fmt(r.V_L) + ' V'],
-    ['Voltage across C', fmt(r.V_C) + ' V'],
-    ['True power', fmt(r.power) + ' W'],
-    ['Apparent power', fmt(r.apparentPower) + ' VA'],
-    ['Reactive power', fmt(r.reactivePower) + ' var']
+    ['المفاعلة الحثية <span class="ltr">X_L</span>', fmt(r.XL) + ' Ω'],
+    ['المفاعلة السعوية <span class="ltr">X_C</span>', fmt(r.XC) + ' Ω'],
+    ['المفاعلة الصافية <span class="ltr">X_L − X_C</span>', fmt(r.X) + ' Ω'],
+    ['المعاوقة <span class="ltr">Z</span>', fmt(r.Z) + ' Ω'],
+    ['التيار <span class="ltr">I</span>', fmt(r.current) + ' A'],
+    ['زاوية الطور', fmt(r.phaseDeg, 2) + '° (' + (r.phaseDeg > 0 ? 'التيار متأخر عن الجهد' : (r.phaseDeg < 0 ? 'التيار متقدم على الجهد' : 'في نفس الطور')) + ')'],
+    ['معامل القدرة <span class="ltr">cos φ</span>', fmt(r.powerFactor)],
+    ['الجهد على <span class="ltr">R</span>', fmt(r.V_R) + ' V'],
+    ['الجهد على <span class="ltr">L</span>', fmt(r.V_L) + ' V'],
+    ['الجهد على <span class="ltr">C</span>', fmt(r.V_C) + ' V'],
+    ['القدرة الحقيقية', fmt(r.power) + ' W'],
+    ['القدرة الظاهرية', fmt(r.apparentPower) + ' VA'],
+    ['القدرة غير الفعالة', fmt(r.reactivePower) + ' var']
   ];
-  if (r.atResonance) rows.push(['Note', 'this frequency is the resonant one']);
+  if (r.atResonance) rows.push(['ملاحظة', 'هذا التردد هو تردد الرنين']);
   table($('outRlc'), rows);
 };
 
 $('btnRes').onclick = function(){
   var Lh = num('rL'), Cuf = num('rC');
-  if (!isFinite(Lh) || !isFinite(Cuf) || Lh <= 0 || Cuf <= 0) { fail($('outRes'), 'Inductance and capacitance must be positive numbers.'); return; }
+  if (!isFinite(Lh) || !isFinite(Cuf) || Lh <= 0 || Cuf <= 0) { fail($('outRes'), 'المحاثة والسعة يجب أن تكونا رقمين موجبين.'); return; }
   var C = Cuf * 1e-6;
   var f0 = AcLib.resonanceFrequency(Lh, C);
   table($('outRes'), [
-    ['Resonant frequency', fmt(f0, 3) + ' Hz'],
-    ['Angular frequency ω₀', fmt(AcLib.resonanceAngular(Lh, C), 3) + ' rad/s'],
-    ['X_L = X_C at resonance', fmt(AcLib.inductiveReactance(Lh, f0)) + ' Ω']
+    ['تردد الرنين', fmt(f0, 3) + ' Hz'],
+    ['التردد الزاوي <span class="ltr">ω₀</span>', fmt(AcLib.resonanceAngular(Lh, C), 3) + ' rad/s'],
+    ['<span class="ltr">X_L = X_C</span> عند الرنين', fmt(AcLib.inductiveReactance(Lh, f0)) + ' Ω']
   ]);
 };
 
 $('btnTrafo').onclick = function(){
   var Vp = num('tVp'), Np = num('tNp'), Ns = num('tNs'), Ip = num('tIp');
-  if (!isFinite(Vp) || !isFinite(Np) || !isFinite(Ns)) { fail($('outTrafo'), 'Fill in the voltage and both turn counts.'); return; }
+  if (!isFinite(Vp) || !isFinite(Np) || !isFinite(Ns)) { fail($('outTrafo'), 'أدخل الجهد وعدد لفات الملفين.'); return; }
   var r = AcLib.transformer({ Vp: Vp, Np: Np, Ns: Ns, Ip: isFinite(Ip) ? Ip : null });
   if (!r.ok) { fail($('outTrafo'), r.reason); return; }
   var rows = [
-    ['Turns ratio N_s / N_p', fmt(r.ratio)],
-    ['Secondary voltage', fmt(r.Vs, 3) + ' V'],
-    ['Type', r.step]
+    ['نسبة اللفات <span class="ltr">N_s / N_p</span>', fmt(r.ratio)],
+    ['جهد الثانوي', fmt(r.Vs, 3) + ' V'],
+    ['النوع', stepAr(r.step)]
   ];
   if (r.Is !== undefined) {
-    rows.push(['Secondary current', fmt(r.Is, 3) + ' A']);
-    rows.push(['Power check', 'V_p I_p = ' + fmt(Vp * Ip, 2) + ' W, V_s I_s = ' + fmt(r.Vs * r.Is, 2) + ' W']);
+    rows.push(['تيار الثانوي', fmt(r.Is, 3) + ' A']);
+    rows.push(['تحقق القدرة', 'V_p I_p = ' + fmt(Vp * Ip, 2) + ' W, V_s I_s = ' + fmt(r.Vs * r.Is, 2) + ' W']);
   }
   table($('outTrafo'), rows);
 };
 
 $('btnEff').onclick = function(){
   var Pin = num('tPin'), Pout = num('tPout');
-  if (!isFinite(Pin) || !isFinite(Pout) || Pin === 0) { fail($('outEff'), 'Enter both powers, with a non-zero input.'); return; }
+  if (!isFinite(Pin) || !isFinite(Pout) || Pin === 0) { fail($('outEff'), 'أدخل القدرتين، والقدرة الداخلة ليست صفرًا.'); return; }
   var r = AcLib.transformer({ Vp: 1, Np: 1, Ns: 1, Pin: Pin, Pout: Pout });
   table($('outEff'), [
-    ['Efficiency', fmt(r.efficiencyPercent, 2) + ' %'],
-    ['Power lost as heat', fmt(r.loss, 2) + ' W']
+    ['الكفاءة', fmt(r.efficiencyPercent, 2) + ' %'],
+    ['القدرة المفقودة كحرارة', fmt(r.loss, 2) + ' W']
   ]);
 };
 </script>

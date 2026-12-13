@@ -4,6 +4,11 @@ The Thanawiya alternating-current chapter as a working page: rms and peak values
 capacitive reactance, series RLC impedance, current, phase and power, resonance, and transformer
 turns. Every number on the page comes from `lib.js`, the file the tests run.
 
+The page is Arabic throughout: heading, labels, hints, card captions and every refusal message.
+Only the quantity symbols, the equations and the units stay Latin, each inside a left-to-right span so a
+number and its unit never come apart in the right-to-left layout. The machine still returns step-up,
+step-down and isolating as values from `lib.js`; the page renders them in Arabic.
+
 Built by **Amer Karim**.
 
 - Live page: https://amerkarim09.github.io/Amer-Karim-AC-Circuits/

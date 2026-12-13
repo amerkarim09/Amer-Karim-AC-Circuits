@@ -21,7 +21,7 @@
   }
   function inductiveReactance(L, f) { return T * f * L; }
   function capacitiveReactance(C, f) {
-    if (!f) return { ok: false, reason: 'frequency must not be zero' };
+    if (!f) return { ok: false, reason: 'التردد لا يكون صفرًا' };
     return { ok: true, XC: 1 / (T * f * C) };
   }
   function impedance(R, XL, XC) {
@@ -34,7 +34,7 @@
   // Full series RLC at one frequency
   function seriesRLC(o) {
     var f = o.f, R = o.R, L = o.L || 0, C = o.C || 0;
-    if (!f) return { ok: false, reason: 'frequency must not be zero' };
+    if (!f) return { ok: false, reason: 'التردد لا يكون صفرًا' };
     var XL = inductiveReactance(L, f);
     var xc = capacitiveReactance(C, f);
     if (!xc.ok) return xc;
@@ -43,7 +43,7 @@
     // Z is never exactly zero in floating point at resonance (XL and XC cancel to ~1e-15),
     // so a strict === 0 test let an R = 0 circuit report a current of 1e16 A. Refuse anything
     // that is effectively a short instead of printing a meaningless number.
-    if (!isFinite(imp.Z) || imp.Z < 1e-9) return { ok: false, reason: 'impedance is zero: this circuit is not a real series load' };
+    if (!isFinite(imp.Z) || imp.Z < 1e-9) return { ok: false, reason: 'المعاوقة صفر: هذه الدائرة ليست حملًا حقيقيًا على التوالي' };
     var V = o.Vrms;
     var I = V / imp.Z;
     var phi = phaseAngleDeg(R, XL, XC);
@@ -61,7 +61,7 @@
   }
   function transformer(o) {
     var Vp = o.Vp, Np = o.Np, Ns = o.Ns;
-    if (!Np) return { ok: false, reason: 'primary turns must not be zero' };
+    if (!Np) return { ok: false, reason: 'لفات الابتدائي لا تكون صفرًا' };
     var ratio = Ns / Np;
     var Vs = Vp * ratio;
     var out = { ok: true, ratio: ratio, Vs: Vs, step: ratio > 1 ? 'step-up' : (ratio < 1 ? 'step-down' : 'isolating (same voltage)') };

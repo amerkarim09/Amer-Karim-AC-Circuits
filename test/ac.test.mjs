@@ -113,7 +113,7 @@ test("regression: floating point resonance with R = 0 is refused, not reported a
   assert.ok(Math.abs(X) < 1e-12, "the two reactances cancel to within rounding, not exactly to zero");
   const r = A.seriesRLC({ f, R: 0, L, C, Vrms: 220 });
   assert.equal(r.ok, false);
-  assert.match(r.reason, /impedance is zero/);
+  assert.match(r.reason, /المعاوقة صفر/);
   assert.equal(r.current, undefined, "no impossible current is handed to the page");
 });
 
